@@ -59,6 +59,10 @@ node --test tests/normalize.test.js
 └── dist/                    # Packaged Chrome Web Store upload ZIP
 ```
 
+## Creator
+
+Built by **[Rick Sanchez](https://github.com/m4tinbeigi-official)** • If you find MapPulse useful, please give the repository a **★ Star**!
+
 ## License & Legal
 
 Use responsibly and in compliance with the terms of service of target map platforms and SMS messaging regulations. See [Privacy Policy](docs/privacy.html) and [Terms of Service](docs/terms.html).

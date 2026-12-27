@@ -267,4 +267,14 @@ footer {
 }
 
 footer a { color: var(--primary); text-decoration: none; margin: 0 10px; }
+.star-count:empty { display: none; }
+.star-count.has-count {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
 .hidden { display: none !important; }

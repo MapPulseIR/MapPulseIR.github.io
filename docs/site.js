@@ -28,5 +28,20 @@
         applyLang(cur === 'en' ? 'fa' : 'en');
       });
     }
+
+    const starEls = document.querySelectorAll('[data-star-count]');
+    if (starEls.length) {
+      fetch('https://api.github.com/repos/MapPulseIR/MapPulseIR.github.io')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data && typeof data.stargazers_count === 'number') {
+            starEls.forEach((el) => {
+              el.textContent = data.stargazers_count.toLocaleString('en-US');
+              el.classList.add('has-count');
+            });
+          }
+        })
+        .catch(() => {});
+    }
   });
 })();
