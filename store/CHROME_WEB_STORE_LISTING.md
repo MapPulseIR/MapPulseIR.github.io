@@ -12,7 +12,7 @@ Everything below is formatted to copy-paste directly into the **Chrome Web Store
 - **Category**: `Productivity` (or `Workflow & Planning`)
 - **Primary Language**: `English` (UI supports English & Persian)
 - **Website / Homepage**: `https://MapPulseIR.github.io`
-- **Support / GitHub URL**: `https://github.com/MapPulseIR/MapPluseIR.github.io`
+- **Support / GitHub URL**: `https://github.com/MapPulseIR/MapPulseIR.github.io`
 - **Privacy Policy URL** *(Required)*: `https://MapPulseIR.github.io/privacy.html`
 
 ### Detailed Description (English)
