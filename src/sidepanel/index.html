@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="system">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MapPulse — Multi-Map Lead Extractor &amp; SMS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="assets/logo.png" alt="MapPulse" width="32" height="32" />
+        <div>
+          <h1>MapPulse</h1>
+          <p class="subtitle" data-i18n="brandSub"></p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="providerBadge" class="badge badge-muted">...</span>
+        <button id="langToggleBtn" class="pill-btn" title="Language">EN</button>
+        <button id="themeToggleBtn" class="icon-btn" title="Theme">◐</button>
+        <button id="refreshTabBtn" class="icon-btn" title="Refresh">↻</button>
+      </div>
+    </header>
+
+    <div class="kpi-strip">
+      <div class="kpi"><span class="kpi-val" id="kpiTotal">0</span><span class="kpi-label" data-i18n="kpiTotal"></span></div>
+      <div class="kpi"><span class="kpi-val" id="kpiPhone">0</span><span class="kpi-label" data-i18n="kpiPhone"></span></div>
+      <div class="kpi"><span class="kpi-val" id="kpiWeb">0</span><span class="kpi-label" data-i18n="kpiWeb"></span></div>
+      <div class="kpi"><span class="kpi-val" id="kpiAvgScore">0</span><span class="kpi-label" data-i18n="kpiAvgScore"></span></div>
+    </div>
+
+    <nav class="tabs tabs-5" role="tablist">
+      <button class="tab active" data-tab="extract" role="tab" data-i18n="tabExtract"></button>
+      <button class="tab" data-tab="results" role="tab"><span data-i18n="tabResults"></span> <span class="tab-count" id="resultsTabCount">0</span></button>
+      <button class="tab" data-tab="stats" role="tab" data-i18n="tabStats"></button>
+      <button class="tab" data-tab="sms" role="tab" data-i18n="tabSms"></button>
+      <button class="tab" data-tab="export" role="tab" data-i18n="tabExport"></button>
+    </nav>
+
+    <main class="content">
+      <!-- EXTRACT TAB -->
+      <section id="tab-extract" class="tab-panel active">
+        <div id="resumeBanner" class="card resume-banner hidden">
+          <div>
+            <strong data-i18n="resumeBannerTitle"></strong>
+            <div id="resumeBannerMeta" class="hint"></div>
+          </div>
+          <div class="mini-actions">
+            <button id="resumeJobBtn" class="btn btn-primary btn-xs" data-i18n="resumeBtn"></button>
+            <button id="discardJobBtn" class="btn btn-secondary btn-xs" data-i18n="discardJobBtn"></button>
+          </div>
+        </div>
+
+        <div class="card compact-card">
+          <div class="section-head">
+            <label class="field-label" style="margin:0" for="projectSelect" data-i18n="projectLabel"></label>
+            <div class="mini-actions">
+              <button id="newProjectBtn" class="text-btn" data-i18n="newBtn"></button>
+              <button id="renameProjectBtn" class="text-btn" data-i18n="renameBtn"></button>
+              <button id="deleteProjectBtn" class="text-danger-btn" data-i18n="deleteBtn"></button>
+            </div>
+          </div>
+          <select id="projectSelect" style="margin-bottom:8px"></select>
+
+          <div class="section-head">
+            <label class="field-label" style="margin:0" for="presetSelect" data-i18n="presetLabel"></label>
+            <button id="savePresetBtn" class="text-btn" data-i18n="savePresetBtn"></button>
+          </div>
+          <select id="presetSelect" style="margin-bottom:0"></select>
+        </div>
+
+        <div class="card">
+          <label class="field-label" for="keywordsInput">
+            <span data-i18n="keywordsLabel"></span> <span class="hint" data-i18n="keywordsHint"></span>
+          </label>
+          <textarea id="keywordsInput" rows="3"></textarea>
+
+          <label class="field-label" for="areaInput">
+            <span data-i18n="areaLabel"></span> <span class="hint" data-i18n="areaHint"></span>
+          </label>
+          <input id="areaInput" type="text" />
+
+          <span class="field-label" data-i18n="providersLabel"></span>
+          <div class="provider-checks" id="providerChecks">
+            <label class="p-check"><input type="checkbox" value="google_maps" checked /><span>Google Maps</span></label>
+            <label class="p-check"><input type="checkbox" value="neshan" /><span>Neshan</span></label>
+            <label class="p-check"><input type="checkbox" value="balad" /><span>Balad</span></label>
+            <label class="p-check"><input type="checkbox" value="osm" /><span>OSM</span></label>
+          </div>
+
+          <div class="field-row" style="margin-top:8px">
+            <div class="field-col">
+              <label class="field-label" for="maxItemsInput" data-i18n="maxItemsLabel"></label>
+              <input id="maxItemsInput" type="number" min="1" max="500" value="60" />
+            </div>
+            <div class="field-col">
+              <span class="field-label" data-i18n="modeLabel"></span>
+              <div class="segmented" id="modeSegment">
+                <button type="button" data-mode="quick" data-i18n="modeQuick"></button>
+                <button type="button" data-mode="deep" class="active" data-i18n="modeDeep"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="field-label" data-i18n="speedLabel"></span>
+          <div class="segmented" id="speedSegment" style="margin-bottom:8px">
+            <button type="button" data-speed="fast" data-i18n="speedFast"></button>
+            <button type="button" data-speed="balanced" class="active" data-i18n="speedBalanced"></button>
+            <button type="button" data-speed="safe" data-i18n="speedSafe"></button>
+          </div>
+
+          <label class="checkbox-row"><input type="checkbox" id="dedupeToggle" checked /><span data-i18n="dedupeToggle"></span></label>
+          <label class="checkbox-row"><input type="checkbox" id="enrichToggle" /><span data-i18n="enrichToggle"></span></label>
+          <label class="checkbox-row"><input type="checkbox" id="notifyToggle" checked /><span data-i18n="notifyToggle"></span></label>
+          <label class="checkbox-row"><input type="checkbox" id="skipNoPhoneToggle" /><span data-i18n="skipNoPhoneToggle"></span></label>
+          <div class="inline-row" style="margin-top:6px">
+            <span class="hint" data-i18n="skipMinRatingLabel"></span>
+            <select id="skipMinRatingSelect" style="width:auto;margin:0;padding:3px 6px">
+              <option value="0" data-i18n="chipAll"></option>
+              <option value="3">3+</option>
+              <option value="4">4+</option>
+              <option value="4.5">4.5+</option>
+            </select>
+          </div>
+
+          <label class="checkbox-row"><input type="checkbox" id="gridToggle" /><span data-i18n="gridToggle"></span></label>
+
+          <div id="gridOptions" class="area-selector hidden">
+            <div class="section-head" style="margin-bottom:6px">
+              <button type="button" id="useCurrentMapBtn" class="btn btn-secondary btn-xs" data-i18n="useCurrentMapBtn"></button>
+              <span id="gridEstimateBadge" class="badge badge-muted"></span>
+            </div>
+            <select id="cityPresetSelect" style="margin-bottom:6px"></select>
+            <div class="segmented" id="gridShapeSegment" style="margin-bottom:6px">
+              <button type="button" data-shape="circle" class="active" data-i18n="shapeCircle"></button>
+              <button type="button" data-shape="rectangle" data-i18n="shapeRect"></button>
+              <button type="button" data-shape="polygon" data-i18n="shapePoly"></button>
+            </div>
+            <canvas id="areaMapCanvas" width="380" height="150" class="area-canvas"></canvas>
+            <div class="grid-options">
+              <div><label class="field-label" data-i18n="gridLat"></label><input id="gridLatInput" type="number" step="0.0001" value="35.6892" /></div>
+              <div><label class="field-label" data-i18n="gridLng"></label><input id="gridLngInput" type="number" step="0.0001" value="51.3890" /></div>
+              <div><label class="field-label" data-i18n="gridRadius"></label><input id="gridRadiusInput" type="number" min="0.5" max="50" step="0.5" value="4" /></div>
+              <div><label class="field-label" data-i18n="gridSize"></label><select id="gridSizeSelect"><option value="2">2×2 (4)</option><option value="3">3×3 (9)</option><option value="4">4×4 (16)</option></select></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="extractCurrentBtn" class="btn btn-primary" data-i18n="extractCurrentBtn"></button>
+          <button id="startQueueBtn" class="btn btn-secondary" data-i18n="startQueueBtn"></button>
+        </div>
+        <button id="reEnrichBtn" class="btn btn-secondary" style="width:100%" data-i18n="reEnrichBtn"></button>
+
+        <div id="jobControls" class="actions hidden">
+          <button id="pauseBtn" class="btn btn-secondary"></button>
+          <button id="stopBtn" class="btn btn-danger" data-i18n="stopBtn"></button>
+        </div>
+
+        <div class="card status-card">
+          <div class="status-head">
+            <span id="statusDot" class="dot dot-idle"></span>
+            <span id="statusText"></span>
+          </div>
+          <div class="progress-wrap">
+            <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS TAB -->
+      <section id="tab-results" class="tab-panel">
+        <div class="card filter-card">
+          <input id="searchFilterInput" type="search" />
+          <div class="chips" id="filterChips">
+            <button type="button" class="chip active" data-filter="all" data-i18n="chipAll"></button>
+            <button type="button" class="chip" data-filter="phone" data-i18n="chipHasPhone"></button>
+            <button type="button" class="chip" data-filter="mobile" data-i18n="chipMobile"></button>
+            <button type="button" class="chip" data-filter="landline" data-i18n="chipLandline"></button>
+            <button type="button" class="chip" data-filter="no_phone" data-i18n="chipNoPhone"></button>
+            <button type="button" class="chip" data-filter="web" data-i18n="chipWeb"></button>
+            <button type="button" class="chip" data-filter="chains" data-i18n="chipChains"></button>
+            <button type="button" class="chip" data-filter="google_maps">Google</button>
+            <button type="button" class="chip" data-filter="neshan">Neshan</button>
+            <button type="button" class="chip" data-filter="balad">Balad</button>
+            <button type="button" class="chip" data-filter="osm">OSM</button>
+          </div>
+          <div class="filter-footer">
+            <label class="inline-field">
+              <span data-i18n="minRating"></span>
+              <select id="minRatingFilter">
+                <option value="0" data-i18n="chipAll"></option>
+                <option value="3">3+</option>
+                <option value="4">4+</option>
+                <option value="4.5">4.5+</option>
+              </select>
+            </label>
+            <div class="segmented view-seg" id="viewSegment">
+              <button type="button" data-view="cards" class="active" data-i18n="viewCards"></button>
+              <button type="button" data-view="table" data-i18n="viewTable"></button>
+            </div>
+            <button id="clearAllBtn" class="text-danger-btn" data-i18n="clearAllBtn"></button>
+          </div>
+        </div>
+
+        <div id="resultsList" class="results-list"></div>
+      </section>
+
+      <!-- STATS TAB -->
+      <section id="tab-stats" class="tab-panel">
+        <div class="card">
+          <h3 class="stat-title" data-i18n="statsTitlePlatform"></h3>
+          <div id="statsPlatformBars" class="bar-list"></div>
+        </div>
+        <div class="card">
+          <h3 class="stat-title" data-i18n="statsTitleComparison"></h3>
+          <div id="platformComparisonWrap" class="data-table-wrap"></div>
+        </div>
+        <div class="card">
+          <h3 class="stat-title" data-i18n="statsTitleCompleteness"></h3>
+          <div id="statsCompletenessBars" class="bar-list"></div>
+        </div>
+        <div class="card">
+          <h3 class="stat-title" data-i18n="statsTitleRatings"></h3>
+          <div id="statsRatingBars" class="bar-list"></div>
+        </div>
+        <div class="card">
+          <div class="section-head">
+            <h3 class="stat-title" style="margin:0" data-i18n="statsTitleWeights"></h3>
+            <button id="saveWeightsBtn" class="btn btn-primary btn-xs" data-i18n="saveWeightsBtn"></button>
+          </div>
+          <div id="weightsGrid" class="weights-grid"></div>
+          <p id="weightsFeedback" class="feedback hidden"></p>
+        </div>
+      </section>
+
+      <!-- SMS TAB (SMS.ir) -->
+      <section id="tab-sms" class="tab-panel">
+        <div class="card">
+          <h3 class="stat-title" data-i18n="smsTitle"></h3>
+          <label class="field-label" for="smsApiKeyInput">
+            <span data-i18n="smsApiKeyLabel"></span> <span class="hint" data-i18n="smsApiKeyHint"></span>
+          </label>
+          <input id="smsApiKeyInput" type="password" placeholder="SMS.ir x-api-key" autocomplete="off" />
+
+          <label class="field-label" for="smsLineInput" data-i18n="smsLineLabel"></label>
+          <input id="smsLineInput" type="text" placeholder="3000773290..." />
+
+          <div class="actions">
+            <button id="smsSaveBtn" class="btn btn-primary" data-i18n="smsSaveBtn"></button>
+            <button id="smsCheckCreditBtn" class="btn btn-secondary" data-i18n="smsCheckCreditBtn"></button>
+          </div>
+          <p id="smsCreditText" class="hint" style="margin:8px 0 0"></p>
+        </div>
+
+        <div class="card">
+          <label class="field-label" for="smsRecipientFilter" data-i18n="smsRecipientsLabel"></label>
+          <select id="smsRecipientFilter">
+            <option value="all" data-i18n="smsFilterAll"></option>
+          </select>
+
+          <label class="field-label" for="smsMessageInput">
+            <span data-i18n="smsMessageLabel"></span> <span class="hint" data-i18n="smsMessageHint"></span>
+          </label>
+          <textarea id="smsMessageInput" rows="3" placeholder="سلام {name} عزیز..."></textarea>
+
+          <div class="sms-preview">
+            <span class="hint" data-i18n="smsPreviewLabel"></span>
+            <div id="smsPreviewText">—</div>
+          </div>
+
+          <button id="smsSendBtn" class="btn btn-primary" style="width:100%;margin-top:8px"></button>
+          <p id="smsFeedback" class="feedback hidden"></p>
+        </div>
+
+        <div class="card">
+          <h3 class="stat-title" data-i18n="smsHistoryTitle"></h3>
+          <div id="smsHistoryList" class="bar-list"></div>
+        </div>
+      </section>
+
+      <!-- EXPORT TAB -->
+      <section id="tab-export" class="tab-panel">
+        <div class="card">
+          <div class="section-head">
+            <span class="field-label" style="margin:0" data-i18n="colsLabel"></span>
+            <button id="selectAllColsBtn" class="text-btn" data-i18n="selectAllBtn"></button>
+          </div>
+          <div id="columnsGrid" class="columns-grid"></div>
+        </div>
+
+        <div class="card">
+          <p class="export-summary">
+            <span data-i18n="exportSummaryPrefix"></span>
+            <strong id="exportCount">0</strong> <span data-i18n="exportOf"></span> <strong id="exportTotalCount">0</strong>
+          </p>
+          <div class="export-actions">
+            <button id="exportXlsxBtn" class="btn btn-primary" data-i18n="exportXlsxBtn"></button>
+            <button id="exportCsvBtn" class="btn btn-secondary" data-i18n="exportCsvBtn"></button>
+            <button id="exportVcfBtn" class="btn btn-secondary" data-i18n="exportVcfBtn"></button>
+            <button id="exportGeoJsonBtn" class="btn btn-secondary" data-i18n="exportGeoJsonBtn"></button>
+            <button id="exportKmlBtn" class="btn btn-secondary" data-i18n="exportKmlBtn"></button>
+            <button id="exportJsonBtn" class="btn btn-secondary" data-i18n="exportJsonBtn"></button>
+            <button id="copyTsvBtn" class="btn btn-secondary" data-i18n="copyTsvBtn"></button>
+          </div>
+          <div class="actions" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+            <button id="backupExportBtn" class="btn btn-secondary btn-xs" data-i18n="backupExportBtn"></button>
+            <label class="btn btn-secondary btn-xs" style="text-align:center;cursor:pointer">
+              <span data-i18n="backupImportBtn"></span>
+              <input id="backupImportInput" type="file" accept="application/json" class="hidden" />
+            </label>
+          </div>
+          <p id="exportFeedback" class="feedback hidden"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/normalize.js"></script>
+  <script src="../shared/exporters.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

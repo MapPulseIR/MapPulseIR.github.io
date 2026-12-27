@@ -1,0 +1,92 @@
+{
+  "manifest_version": 3,
+  "name": "MapPulse — Multi-Map Lead Extractor & SMS",
+  "short_name": "MapPulse",
+  "version": "3.0.0",
+  "description": "Extract, enrich, score, manage CRM leads, and send SMS.ir campaigns from Google Maps, Neshan, Balad, and OpenStreetMap.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs",
+    "sidePanel",
+    "downloads",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.google.com/maps/*",
+    "https://maps.google.com/*",
+    "https://www.google.ir/maps/*",
+    "https://maps.google.ir/*",
+    "https://neshan.org/*",
+    "https://*.neshan.org/*",
+    "https://balad.ir/*",
+    "https://*.balad.ir/*",
+    "https://www.openstreetmap.org/*",
+    "https://openstreetmap.org/*",
+    "https://overpass-api.de/*",
+    "https://api.sms.ir/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "action": {
+    "default_title": "Open MapPulse",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+M",
+        "mac": "Alt+M"
+      },
+      "description": "Open MapPulse Side Panel"
+    }
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel/index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/maps/*",
+        "https://maps.google.com/*",
+        "https://www.google.ir/maps/*",
+        "https://maps.google.ir/*",
+        "https://neshan.org/*",
+        "https://*.neshan.org/*",
+        "https://balad.ir/*",
+        "https://*.balad.ir/*",
+        "https://www.openstreetmap.org/*",
+        "https://openstreetmap.org/*"
+      ],
+      "js": [
+        "src/shared/constants.js",
+        "src/shared/i18n.js",
+        "src/shared/normalize.js",
+        "src/content/dom-helpers.js",
+        "src/content/providers/base.js",
+        "src/content/providers/google-maps.js",
+        "src/content/providers/neshan.js",
+        "src/content/providers/balad.js",
+        "src/content/providers/osm.js",
+        "src/content/content-main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

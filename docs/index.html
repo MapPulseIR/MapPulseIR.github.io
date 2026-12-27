@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MapPulse — Multi-Map Lead Extractor &amp; SMS.ir Chrome Extension</title>
+  <meta name="description" content="Extract, enrich, score, manage CRM leads, and export business POIs from Google Maps, Neshan, Balad, and OpenStreetMap. Local-first & privacy-friendly." />
+  <link rel="icon" href="assets/logo.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="MapPulse Logo" />
+        <span>MapPulse</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features" data-lang="en">Features</a>
+        <a href="#features" data-lang="fa" class="hidden">قابلیت‌ها</a>
+        <a href="#screenshots" data-lang="en">Screenshots</a>
+        <a href="#screenshots" data-lang="fa" class="hidden">تصاویر</a>
+        <a href="privacy.html" data-lang="en">Privacy</a>
+        <a href="privacy.html" data-lang="fa" class="hidden">حریم خصوصی</a>
+        <a href="terms.html" data-lang="en">Terms</a>
+        <a href="terms.html" data-lang="fa" class="hidden">قوانین</a>
+        <button id="langToggle" class="lang-btn" type="button">فارسی</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill" data-lang="en">Chrome Extension • Manifest V3 • Local-First</div>
+        <div class="pill hidden" data-lang="fa">اکستنشن گوگل کروم • Manifest V3 • ذخیره‌سازی محلی</div>
+
+        <h1 data-lang="en">Turn Map Searches into <span>Clean, Ready-to-Use Leads</span></h1>
+        <h1 data-lang="fa" class="hidden">نتایج نقشه را به <span>لیدهای تمیز و آماده فروش</span> تبدیل کنید</h1>
+
+        <p data-lang="en">
+          MapPulse extracts business details from Google Maps, Neshan, Balad, and OpenStreetMap right inside your Chrome Side Panel — with interactive area selection, enrichment, CRM status tracking, SMS.ir integration, and Excel/CSV/GeoJSON/vCard exports.
+        </p>
+        <p data-lang="fa" class="hidden">
+          MapPulse اطلاعات کامل کسب‌وکارها را از گوگل مپ، نشان، بلد و OpenStreetMap مستقیماً داخل پنل جانبی کروم استخراج می‌کند؛ همراه با انتخاب تعاملی محدوده، CRM سبک، اتصال به SMS.ir و خروجی Excel/CSV/GeoJSON/vCard.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://chromewebstore.google.com/" target="_blank" rel="noopener">
+            <span data-lang="en">Add to Chrome (Coming Soon)</span>
+            <span data-lang="fa" class="hidden">نصب از Chrome Web Store (به‌زودی)</span>
+          </a>
+          <a class="btn btn-secondary" href="privacy.html">
+            <span data-lang="en">Privacy Policy</span>
+            <span data-lang="fa" class="hidden">سیاست حریم خصوصی</span>
+          </a>
+        </div>
+
+        <div class="providers-bar">
+          <span class="prov-badge">Google Maps</span>
+          <span class="prov-badge">Neshan (نشان)</span>
+          <span class="prov-badge">Balad (بلد)</span>
+          <span class="prov-badge">OpenStreetMap</span>
+          <span class="prov-badge">SMS.ir API</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title" data-lang="en">Everything You Need for Local Lead Generation</h2>
+        <h2 class="section-title hidden" data-lang="fa">هر چیزی که برای جمع‌آوری حرفه‌ای لید محلی نیاز دارید</h2>
+        <p class="section-sub" data-lang="en">Zero tracking, zero middleman servers. Your extracted data stays inside your browser.</p>
+        <p class="section-sub hidden" data-lang="fa">بدون ردیابی و بدون سرور واسط. همه اطلاعات روی مرورگر خودتان باقی می‌ماند.</p>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3 data-lang="en">Multi-Map Extraction</h3>
+            <h3 data-lang="fa" class="hidden">استخراج از چند نقشه</h3>
+            <p data-lang="en">Queue keywords across Google Maps, Neshan, Balad, and OpenStreetMap with Quick Scan or Deep Enrich modes.</p>
+            <p data-lang="fa" class="hidden">اجرای صف کلیدواژه‌ها روی گوگل مپ، نشان، بلد و OSM در دو حالت اسکن سریع و استخراج عمیق.</p>
+          </article>
+
+          <article class="card">
+            <h3 data-lang="en">Interactive Area &amp; Grid Search</h3>
+            <h3 data-lang="fa" class="hidden">انتخاب محدوده و Grid Search</h3>
+            <p data-lang="en">Select circle, rectangle, or polygon search areas, pick city presets, or capture the current map view in one click.</p>
+            <p data-lang="fa" class="hidden">انتخاب محدوده دایره‌ای، مستطیلی یا چندضلعی، پریست شهرهای ایران و دریافت مختصات از نمای فعلی نقشه.</p>
+          </article>
+
+          <article class="card">
+            <h3 data-lang="en">Built-in CRM &amp; Smart Scoring</h3>
+            <h3 data-lang="fa" class="hidden">CRM داخلی و امتیازدهی هوشمند</h3>
+            <p data-lang="en">Track lead statuses, add notes, detect chain branches automatically, and customize lead score weights.</p>
+            <p data-lang="fa" class="hidden">ثبت وضعیت و یادداشت برای هر لید، تشخیص خودکار شعب زنجیره‌ای و تنظیم وزن‌های امتیاز لید.</p>
+          </article>
+
+          <article class="card">
+            <h3 data-lang="en">Website Contact Enrichment</h3>
+            <h3 data-lang="fa" class="hidden">غنی‌سازی از وب‌سایت</h3>
+            <p data-lang="en">Optionally scan business websites to discover missing emails, Instagram, Telegram, and WhatsApp links.</p>
+            <p data-lang="fa" class="hidden">استخراج اختیاری ایمیل، اینستاگرام، تلگرام و واتساپ از وب‌سایت رسمی کسب‌وکارها.</p>
+          </article>
+
+          <article class="card">
+            <h3 data-lang="en">Direct SMS.ir Campaigns</h3>
+            <h3 data-lang="fa" class="hidden">ارسال مستقیم پیامک با SMS.ir</h3>
+            <p data-lang="en">Connect your own SMS.ir API key to check credit and send bulk or personalized campaigns to mobile (09xx) leads.</p>
+            <p data-lang="fa" class="hidden">اتصال مستقیم کلید API پنل SMS.ir برای استعلام اعتبار و ارسال پیامک گروهی یا شخصی‌سازی‌شده.</p>
+          </article>
+
+          <article class="card">
+            <h3 data-lang="en">Pro Exports &amp; Backups</h3>
+            <h3 data-lang="fa" class="hidden">خروجی‌های حرفه‌ای و بکاپ</h3>
+            <p data-lang="en">Export styled Excel (.xlsx), UTF-8 BOM CSV, GeoJSON, KML, vCard (.vcf), JSON, TSV, or full project backups.</p>
+            <p data-lang="fa" class="hidden">خروجی اکسل واقعی (.xlsx)، CSV سازگار با اکسل، GeoJSON، KML، مخاطبین گوشی (.vcf) و بکاپ کامل.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section">
+      <div class="container">
+        <h2 class="section-title" data-lang="en">Inside MapPulse</h2>
+        <h2 class="section-title hidden" data-lang="fa">نگاهی به محیط MapPulse</h2>
+        <div class="screenshots-grid">
+          <figure class="shot-card">
+            <img src="assets/screenshot-1.png" alt="MapPulse Area Selector and Queue" />
+            <figcaption data-lang="en">Interactive Area Selector &amp; Multi-Map Queue</figcaption>
+            <figcaption data-lang="fa" class="hidden">انتخاب تعاملی محدوده و صف چندنقشه‌ای</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="assets/screenshot-2.png" alt="MapPulse CRM and Chain Detection" />
+            <figcaption data-lang="en">Lead Cards, Chain Detection &amp; Built-in CRM</figcaption>
+            <figcaption data-lang="fa" class="hidden">کارت لیدها، تشخیص شعب زنجیره‌ای و CRM داخلی</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="assets/screenshot-3.png" alt="MapPulse Analytics and SMS.ir" />
+            <figcaption data-lang="en">Analytics Dashboard &amp; SMS.ir Panel</figcaption>
+            <figcaption data-lang="fa" class="hidden">داشبورد آمار و ارسال پیامک SMS.ir</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 MapPulse • <a href="privacy.html">Privacy Policy</a> • <a href="terms.html">Terms of Service</a> • <a href="https://github.com/MapPulseIR/MapPluseIR.github.io" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>
