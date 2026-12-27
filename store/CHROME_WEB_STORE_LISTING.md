@@ -1,4 +1,4 @@
-# Chrome Web Store Submission Kit — MapPulse v3.0.0
+# Chrome Web Store Submission Kit — MapPulse v3.0.1
 
 Everything below is formatted to copy-paste directly into the **Chrome Web Store Developer Dashboard**.
 
@@ -18,25 +18,24 @@ Everything below is formatted to copy-paste directly into the **Chrome Web Store
 ### Detailed Description (English)
 
 ```text
-MapPulse turns map searches into clean, deduplicated, ready-to-use business leads directly inside your Chrome Side Panel.
+MapPulse helps you turn map searches into organized, ready-to-use business leads directly inside the Chrome Side Panel.
 
-Supported Map Platforms:
-• Google Maps
-• Neshan (نشان)
-• Balad (بلد)
-• OpenStreetMap (OSM)
+Supported Maps:
+Google Maps, Neshan, Balad, and OpenStreetMap.
 
-Key Capabilities:
-• Quick Scan & Deep Enrich: Extract names, categories, phone numbers (auto-normalized), addresses, ratings, review counts, working hours, open/closed status, cover images, websites, emails, Instagram/Telegram/WhatsApp links, and exact GPS coordinates.
-• Interactive Area Selection & Grid Search: Pick circle, rectangle, or polygon areas, choose quick city/district presets, or capture your current map view in one click to go beyond Google Maps' ~120-result cap.
-• Built-in Mini-CRM & Smart Scoring: Track lead statuses (New, Contacted, Follow-up, Interested, Rejected), add notes, automatically detect chain branches, and customize lead score weights.
-• Optional Website Enrichment: Scan business websites for missing emails and social links (permission requested only when enabled).
-• Direct SMS.ir Integration: Connect your own SMS.ir API key locally to check credit and send bulk or personalized campaigns to 09xx mobile leads.
-• Pro Exports: Download styled Excel (.xlsx), Excel-ready UTF-8 BOM CSV, GeoJSON, KML (Google My Maps / Google Earth), vCard (.vcf) for phone contacts, JSON, TSV clipboard copy, and full project backups.
-• Bilingual & Theme-Aware: English (LTR) & Persian (RTL) with bundled Vazirmatn font plus System / Light / Dark themes.
-• Privacy-First & Local-Only: Zero tracking servers, zero analytics. All extracted data and optional API keys remain strictly inside your browser storage.
+What You Can Do:
+• Extract public business details: Quickly scan search result lists or open each listing with adjustable delays to collect names, categories, phone numbers, addresses, ratings, reviews, opening hours, websites, emails, social links, and coordinates.
+• Select your search area: Draw a circle, rectangle, or polygon area on the built-in grid planner, pick a city preset, or grab the current map view with one click.
+• Organize and score leads: Track follow-up status and short notes for each business, spot duplicate branches automatically, and customize how lead scores are weighted.
+• Enrich contact info (optional): Scan a business's own website for publicly listed emails or social profiles when you choose to enable this option.
+• Send SMS via SMS.ir (optional): Connect your own SMS.ir API key to check account credit and send messages to collected mobile numbers directly from the panel.
+• Export your way: Download your filtered list as spreadsheets, mapping files, or contact cards, and back up your projects at any time.
+• English and Persian interface: Switch between English (LTR) and Persian (RTL) with Light, Dark, and System themes.
 
-Shortcut: Press Alt+M to open the MapPulse Side Panel.
+Privacy:
+MapPulse works locally in your browser with no tracking servers or analytics. Your saved leads, notes, and optional SMS.ir API key stay on your device.
+
+Press Alt+M to open the Side Panel.
 ```
 
 ---
@@ -54,10 +53,8 @@ MapPulse helps users extract, organize, score, and export publicly displayed bus
 | Permission | Justification |
 |---|---|
 | `storage` | Persists extracted places, projects, presets, CRM notes/statuses, settings, and optional SMS.ir config locally inside the user's browser (`chrome.storage.local`). |
-| `activeTab` | Detects the currently open supported map tab and reads its visible URL coordinates when the user clicks "Extract Current Tab" or "Use Current Map View". |
-| `tabs` | Navigates the active tab through user-queued search URLs when running a multi-map or grid search queue. |
+| `tabs` | Detects the currently open supported map tab, reads its visible URL coordinates when requested, and navigates the active tab through user-queued search URLs. |
 | `sidePanel` | Renders the MapPulse workspace alongside the map inside Chrome's native Side Panel. |
-| `downloads` | Saves exported CSV, XLSX, JSON, GeoJSON, KML, vCard, and backup files to the user's local device. |
 | `notifications` | Optionally displays a desktop notification when a queued extraction completes. |
 | `host_permissions` (`google.com/maps`, `neshan.org`, `balad.ir`, `openstreetmap.org`, `api.sms.ir`) | Runs content extraction scripts on user-opened supported map sites, and calls the official SMS.ir API directly from the user's browser only when the user clicks Check Credit or Send SMS. |
 | `optional_host_permissions` (`http://*/*`, `https://*/*`) | Requested strictly on user opt-in when enabling Website Enrichment or clicking "Re-enrich Incomplete Leads" to fetch publicly accessible business websites for missing email/social links. |
@@ -85,4 +82,4 @@ MapPulse helps users extract, organize, score, and export publicly displayed bus
 
 ## 6. Upload Package
 
-- `dist/mappulse-v3.0.0-chrome-web-store.zip`
+- `dist/mappulse-v3.0.1-chrome-web-store.zip`

@@ -2,14 +2,12 @@
   "manifest_version": 3,
   "name": "MapPulse — Multi-Map Lead Extractor & SMS",
   "short_name": "MapPulse",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Extract, enrich, score, manage CRM leads, and send SMS.ir campaigns from Google Maps, Neshan, Balad, and OpenStreetMap.",
   "permissions": [
     "storage",
-    "activeTab",
     "tabs",
     "sidePanel",
-    "downloads",
     "notifications"
   ],
   "host_permissions": [
@@ -23,7 +21,6 @@
     "https://*.balad.ir/*",
     "https://www.openstreetmap.org/*",
     "https://openstreetmap.org/*",
-    "https://overpass-api.de/*",
     "https://api.sms.ir/*"
   ],
   "optional_host_permissions": [
